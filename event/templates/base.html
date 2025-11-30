@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <!-- ページごとに変える -->
+        <title>{% block title %}{% endblock %}</title>
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=M+PLUS+1+Code:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href={% static 'css/styles.css' %} rel="stylesheet" />
+        <link href="{% static 'css/custom.css' %}" rel="stylesheet" />
+    </head>
+    <body>
+        <div class="fixed-bg"></div>
+        <header>
+
+            <!-- ナビゲーションバー-->
+            <div class="navbar navbar-dark bg-dark shadow-sm">
+                <div class="container d-flex justify-content-between align-items-center">
+
+                    <!-- トップページへのリンク-->
+                    <a href="{% url 'event:index' %}"
+                        class="navbar-brand d-flex align-items-center">
+                        <!-- リンクテキスト-->
+                        <strong>Event Matching</strong>
+                    </a>
+
+                    <!-- ここにグローバルナビを右側表示 -->
+                    <nav class="d-none d-md-flex gap-4">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'event:index' %}" class="text-white nav-link">トップ</a>
+                            <!-- 主催者 -->
+                            {% if user.profile.user_type == "organizer" %}
+                                <a href="{% url 'event:create' %}" class="text-white nav-link">イベント作成</a>
+                            <!-- 参加者 -->
+                            {% else %}
+                                <a href="{% url 'event:list' %}" class="text-white nav-link">イベントを探す</a>
+                            {% endif %}
+
+                            <a href="{% url 'event:mypage' %}" class="text-white nav-link">マイページ</a>
+
+                                
+                                <form id="logout-form" action="{% url 'accounts:logout' %}" method="post" style="display:none;">
+                                    {% csrf_token %}
+                                </form>
+                                <a href="#" class="text-white" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                    ログアウト
+                                </a>
+                                
+                        <!-- ログイン状態ではない場合のメニュー-->
+                        {% else %}
+                            <a href="{% url 'event:index' %}" class="text-white nav-link">トップ</a>
+                            <a href="{% url 'event:list' %}" class="text-white nav-link">イベントを探す</a>
+                            <a href="{% url 'accounts:signup' %}" class="text-white nav-link">サインアップ</a>
+                            <a href="{% url 'accounts:login' %}" class="text-white nav-link">ログイン</a>
+                        {% endif %}
+                    </nav>
+
+                </div>
+            </div>
+        </header>
+
+        {% if messages %}
+        <div class="container" id="message-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} fade show" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- <br> -->
+
+        <main class="mt-4" style="max-width: 800px; margin: 0 auto;">
+            <div class="card p-4 shadow-sm layout-transparent" style="margin-top: -10px;">
+                {% block contents %}
+                {% endblock %}
+            </div>
+        </main>
+
+        <!-- Footer-->
+        <footer class="border-top">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="small text-center text-muted fst-italic">&copy; Event Matching 2025</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const alerts = document.querySelectorAll("#message-container .alert");
+    alerts.forEach(alert => {
+        setTimeout(() => {
+            alert.classList.remove("show"); // Bootstrap の fade-out 開始
+            alert.classList.add("hide");    // 念のため追加
+
+            // 完全に消えてから DOM から削除
+            setTimeout(() => {
+                alert.remove();
+            }, 500); // フェードアウト時間（0.5s）
+        }, 2000);   // 2秒後にフェードアウト開始
+    });
+});
+</script>

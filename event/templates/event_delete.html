@@ -1,0 +1,21 @@
+<!-- ベーステンプレートを適用する -->
+{% extends 'base.html' %}
+<!-- ヘッダー情報のページタイトルを設定する -->
+{% block title %}削除{% endblock %}
+
+      {% block contents %}
+      <!-- Bootstrapのグリッドシステム -->
+      <br>
+      <div class="container text-center" style="max-width: 600px; margin-top: 40px;">
+          <h2 class="mb-4">本当に削除しますか？</h2>
+
+          <p>『{{ object.title }}』を削除しようとしています。</p>
+
+          <form method="post">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger  btn-rounded mt-3">削除する</button>
+              <a href="{% url 'event:edit' object.pk %}" class="btn btn-secondary  btn-rounded mt-3">キャンセル</a>
+          </form>
+      </div>
+
+      {% endblock %}

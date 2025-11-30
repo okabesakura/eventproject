@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block contents %}
+<div class="container mt-3 transparent-box">
+
+    <!-- タイトル -->
+    <h2 class="mb-3">{{ event.title }}</h2>
+    <!-- 詳細 -->
+    <p class="fs-5">{{ event.description|linebreaksbr }}</p>
+    <!-- サムネイル -->
+    <div class="col-md-5 text-center">
+        {% if event.thumbnail %}
+            <img src="{{ event.thumbnail.url }}" 
+                    alt="thumbnail" 
+                    class="img-fluid rounded"
+                    style="max-height: 200px; object-fit: cover;">
+        {% endif %}
+    </div>
+
+    <hr>
+    <p><strong>主催：</strong> {{ event.created_by }}</p>
+    <!-- 場所（ある場合のみ） -->
+    {% if event.location %}
+    <p><strong>開催場所：</strong> {{ event.location }}</p>
+    {% endif %}
+    <!-- 日時（ある場合のみ） -->
+    {% if event.event_datetime %}
+    <p><strong>開催日時：</strong> {{ event.event_datetime }}</p>
+    {% endif %}
+    <!-- 応募終了日時 -->
+    <p><strong>応募期間：</strong> {{ event.end_date }} まで</p>
+</div>
+
+
+{% if event.is_expired %}
+    <p class="text-danger"><strong>応募期間は終了しました</strong></p>
+
+    {% elif application %}
+        <p>応募済み</p>
+    {% elif user.profile.user_type == "organizer" %}
+        <p class="text-muted">※応募できるのは"参加者"のみです</p>
+
+    {% else %}
+        <form action="{% url 'event:apply' event.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">応募する</button>
+        </form>
+
+{% endif %}
+
+
+{% endblock %}

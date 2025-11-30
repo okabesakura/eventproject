@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}マイページ{% endblock %}
+
+{% block contents %}
+<div class="container mt-3 transparent-box">
+    <h2>{{ user.username }}</h2>
+    <h5 class="text-muted">参加者アカウント</h5>
+    <hr>
+
+    <h4>　応募履歴</h4>
+
+    {% if applied_events %}
+    <table class="table table-bordered align-middle mt-3" style="max-width: 900px;">
+        <thead class="table-header-light">
+            <tr>
+                <th>タイトル</th>
+                <th>開催日時</th>
+                <th>結果</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for entry in applied_events %}
+            <tr style="height: 55px;">
+                <td>
+                    <a href="{% url 'event:detail' entry.event.id %}">
+                        {{ entry.event.title }}
+                    </a>
+                </td>
+
+                <td>
+                    {% if entry.event.event_datetime %}
+                        {{ entry.event.event_datetime }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if entry.result == "win" %}
+                        <span class="text-success fw-bold">当選</span>
+                    {% elif entry.result == "lose" %}
+                        <span class="text-danger">落選</span>
+                    {% else %}
+                        <span class="text-muted">抽選待ち</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+    <p>応募したイベントはありません。</p>
+    {% endif %}
+
+
+</div>
+
+
+{% endblock %}

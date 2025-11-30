@@ -1,0 +1,156 @@
+body {
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    font-family: 'Zen Maru Gothic', sans-serif;
+}
+
+h1, h2, h3, h4, h5{
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-family: "M PLUS 1 Code", sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* 見出し系を Bootstrap 標準に戻す */
+h1 { font-size: 2rem !important; }
+h2 { font-size: 1.75rem !important; }
+h3 { font-size: 1.5rem !important; }
+h4 { font-size: 1.25rem !important; }
+h5 { font-size: 1rem !important; }
+h6 { font-size: 0.875rem !important; }
+
+/* 文字の色 */
+h1, h2{
+    color: #4cafff;
+    font-weight: 700;
+}
+
+h4 {
+    color: #ff88a2;
+    font-weight: 700;
+}
+
+
+/* ナビバーの文字を普通に */
+.navbar-brand,
+.navbar-nav .nav-link {
+    font-size: 1rem !important;
+}
+
+/* 投稿カードなど */
+.card-title {
+    font-size: 1.25rem !important;
+}
+
+.card-text {
+    font-size: 1rem !important;
+}
+
+footer {
+    font-size: 0.9rem !important;
+}
+
+p, span, a {
+    font-size: 1rem !important;
+}
+
+
+#navbarHeader .py-4 {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+/* トグルで開くヘッダー部分の上下の余白を10pxにする */
+#navbarHeader .container,
+#navbarHeader .row > div {
+    padding-top: 7px !important;
+    padding-bottom: 1px !important;
+}
+
+
+.content-box {
+    width: 100%;
+    max-width: 600px;
+}
+
+.btn-rounded {
+    border-radius: 10px;
+}
+
+
+#message-container {
+    position: fixed;
+    top: 50px; /* ヘッダーの高さぶん調整 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 100%; /* メイン幅と揃えると綺麗 */
+    padding: 0; 
+    font-size: 16px;   /* 文字を小さくしたいならここ */
+
+    z-index: 9999; /* 最前面に */
+    pointer-events: none; /* 中の alert 以外クリック不可対策 */
+}
+
+#message-container .alert {
+    pointer-events: auto; /* クリック可能に戻す */
+    padding: 7px 20px !important;  /* ← ここで縦幅を小さくできる */
+    margin: 0;
+    border-radius: 0 0 5px 5px;
+}
+
+.alert-success {
+    background-color: #91c0f3;
+    color: #ffffff;
+    border: none;
+}
+
+/* 表 */
+.table-header-light {
+    background-color: #8ba1d1;
+    font-weight: 600;
+    color: #ffffff;
+}
+.table-header-light th {
+    padding: 14px 12px;
+}
+
+.table.applied-events tbody td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+/* 背景画像用 */
+.fixed-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    
+
+    background-image:linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url("/static/img/kobanagara1.png");
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* 🔥ポイント：拡大しすぎず、白余白も出ない最強バランス */
+    background-size: min(120%, cover);
+
+    transform: translateZ(0);
+}
+
+.layout-transparent {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+
+.navbar {
+    background-color: #28395f !important;
+}
+.navbar .nav-link,
+.navbar-brand {
+    color: #fff !important;
+}

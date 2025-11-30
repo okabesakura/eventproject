@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} - 抽選結果{% endblock %}
+
+{% block contents %}
+
+<div class="container mt-3">
+
+    <h2>{{ event.title }}</h2>
+    <hr>
+
+    {% if not is_lottery %}
+        {# --- 応募のみのイベント（抽選なし） --- #}
+        <h4>応募者一覧</h4>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr><th>ユーザー名</th></tr>
+            </thead>
+            <tbody>
+                {% for a in applicants %}
+                    <tr><td>{{ a.user.username }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+
+        {% if not lottery_done %}
+            {# --- 抽選前（抽選あり + 未抽選） --- #}
+
+            <h4>応募者一覧（抽選前）</h4>
+            <table class="table table-bordered">
+                <thead>
+                    <tr><th>ユーザー名</th></tr>
+                </thead>
+                <tbody>
+                    {% for a in applicants %}
+                        <tr><td>{{ a.user.username }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <p class="text-muted">まだ抽選が実行されていません。</p>
+
+        {% else %}
+            {# --- 抽選後（抽選あり + 抽選済み） --- #}
+
+            <h4>当選者（{{ winners_count }} 名）</h4>
+
+            {% if winners_count == 0 %}
+                <p class="text-danger">当選者なし</p>
+            {% else %}
+                <ul class="list-group mb-4">
+                    {% for w in winners %}
+                        <li class="list-group-item list-group-item-success">
+                            {{ w.user.username }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <h4 class="mt-4">応募者一覧</h4>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ユーザー</th>
+                        <th>結果</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in applicants %}
+                        <tr>
+                            <td>{{ a.user.username }}</td>
+                            <td>
+                                {% if a.result == "win" %}
+                                    <span class="text-success fw-bold">当選</span>
+                                {% elif a.result == "lose" %}
+                                    <span class="text-muted">落選</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% endif %}
+
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{% url 'event:mypage' %}" class="btn btn-secondary">
+            マイページへ戻る
+        </a>
+    </div>
+</div>
+
+{% endblock %}

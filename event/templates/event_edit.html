@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}イベント編集{% endblock %}
+
+{% block contents %}
+<div class="container mt-5">
+    <h2>イベントを編集</h2>
+    <hr>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <!-- ボタン横並び & 右寄せ -->
+        <div class="d-flex justify-content-center gap-2 mt-3">
+            <button class="btn btn-primary btn-rounded">更新する</button>
+
+            <a href="{% url 'event:event_delete' event.pk %}" 
+            class="btn btn-danger btn-rounded">
+                削除する
+            </a>
+        </div>
+    </form>
+
+</div>
+
+<script>
+function toggleFields() {
+    const applyType = document.querySelector("#id_apply_type");
+    const winnerField = document.querySelector("#id_winner_count")?.closest("p");
+
+    const eventType = document.querySelector("#id_event_type");
+    const locationField = document.querySelector("#id_location")?.closest("p");
+    const dateField = document.querySelector("#id_event_datetime")?.closest("p");
+
+    // --- 抽選 → 当選人数表示 ---
+    if (applyType && winnerField) {
+        if (applyType.value === "lottery") {
+            winnerField.style.display = "block";
+        } else {
+            winnerField.style.display = "none";
+        }
+    }
+
+    // --- キャンペーン → 開催場所・開催日時 非表示 ---
+    if (eventType && locationField && dateField) {
+        if (eventType.value === "campaign") {
+            locationField.style.display = "none";
+            dateField.style.display = "none";
+        } else {
+            locationField.style.display = "block";
+            dateField.style.display = "block";
+        }
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    toggleFields();
+
+    document.querySelector("#id_apply_type")?.addEventListener("change", toggleFields);
+    document.querySelector("#id_event_type")?.addEventListener("change", toggleFields);
+});
+</script>
+
+{% endblock %}

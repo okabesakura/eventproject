@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block contents %}
+<div class="container mt-3 transparent-box">
+
+<h2>{{ user.username }}</h2>
+<h5 class="text-muted">主催者アカウント</h5>
+<hr>
+
+<h4>　作成したイベント</h4>
+
+{% if created_events %}
+<table class="table table-bordered align-middle mt-3" style="max-width: 900px;">
+    <thead class="table-header-light">
+        <tr>
+            <th>タイトル</th>
+            <!-- <th>開催日時</th> -->
+            <th>応募終了</th>
+            <th>編集</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for event in created_events %}
+        <tr style="height: 55px;">
+            <td>
+                <a href="{% url 'event:detail' event.id %}">
+                    {{ event.title }}
+                </a>
+            </td>
+
+            <!-- <td>
+                {% if event.event_datetime %}
+                    {{ event.event_datetime }}
+                {% else %}
+                    -
+                {% endif %}
+            </td> -->
+
+            <td>
+                {{ event.end_date }}
+            </td>
+
+            <td>
+                <a href="{% url 'event:edit' event.id %}"
+                class="btn btn-sm btn-primary">
+                編集
+                </a>
+                        <a href="{% url 'event:result' event.id %}" class="btn btn-sm btn-success ms-2">応募者</a>
+
+                        {% if event.end_date and event.end_date < now %}
+                            <form action="{% url 'event:lottery' event.id %}" method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-success ms-2">抽選</button>
+                            </form>
+                        {% endif %}
+            
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<p>作成したイベントはありません。</p>
+{% endif %}
+
+<br><br>
+
+{% endblock %}
+
